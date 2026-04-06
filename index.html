@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinky's Brains — Punk Rock from WV</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Permanent+Marker&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-pink: #ff0080;
+    --hot-pink: #ff2d9b;
+    --deep-pink: #c0005a;
+    --neon-glow: 0 0 10px #ff0080, 0 0 20px #ff0080, 0 0 40px #ff0080;
+    --neon-glow-strong: 0 0 10px #ff0080, 0 0 30px #ff0080, 0 0 60px #ff0080, 0 0 100px #ff0080;
+    --dark: #0a0008;
+    --darker: #050005;
+    --mid-dark: #12000d;
+    --text: #f0d0e0;
+    --white: #fff;
+    --accent-yellow: #ffef00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--darker);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 16px; height: 16px;
+    background: var(--neon-pink);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+    box-shadow: var(--neon-glow);
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 2px solid var(--neon-pink);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+
+  /* SCANLINES OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 9990;
+    animation: scanMove 8s linear infinite;
+  }
+  @keyframes scanMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+  }
+
+  /* NOISE TEXTURE */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9989;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(5,0,5,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.6rem;
+    color: var(--neon-pink);
+    text-shadow: var(--neon-glow);
+    letter-spacing: 2px;
+    text-decoration: none;
+    animation: flicker 4s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 95%, 97%, 99%, 100% { opacity: 1; text-shadow: var(--neon-glow); }
+    96%, 98% { opacity: 0.7; text-shadow: none; }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.85rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--neon-pink);
+    box-shadow: var(--neon-glow);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--neon-pink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* PAGES */
+  .page {
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ======================== PAGE 1: HERO ======================== */
+  #home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #1a0012 0%, #0a0008 50%, #000 100%);
+  }
+
+  /* Animated grid floor */
+  .grid-floor {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background:
+      linear-gradient(rgba(255,0,128,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,0,128,0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: perspective(500px) rotateX(60deg);
+    transform-origin: bottom;
+    animation: gridScroll 3s linear infinite;
+  }
+  @keyframes gridScroll {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 40px; }
+  }
+
+  /* Floating particles */
+  .particles { position: absolute; inset: 0; overflow: hidden; }
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--neon-pink);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--neon-pink);
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 120px 20px 80px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.8rem;
+    letter-spacing: 8px;
+    color: var(--neon-pink);
+    text-shadow: var(--neon-glow);
+    margin-bottom: 20px;
+    animation: slideDown 1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.9;
+    color: var(--white);
+    text-shadow:
+      0 0 20px var(--neon-pink),
+      0 0 60px var(--neon-pink),
+      4px 4px 0 var(--deep-pink),
+      8px 8px 0 #600030;
+    animation: slideDown 1s 0.2s ease both, glitchTitle 6s 2s infinite;
+    margin-bottom: 20px;
+  }
+
+  @keyframes glitchTitle {
+    0%, 92%, 100% { text-shadow: 0 0 20px var(--neon-pink), 0 0 60px var(--neon-pink), 4px 4px 0 var(--deep-pink), 8px 8px 0 #600030; transform: none; }
+    93% { transform: translate(-3px, 0); text-shadow: -4px 0 #00ffff, 4px 4px 0 var(--deep-pink); }
+    94% { transform: translate(3px, 0); text-shadow: 4px 0 #ff0080, -4px 0 #00ffff; }
+    95% { transform: translate(0, 2px); }
+    96% { transform: none; }
+  }
+
+  .hero-sub {
+    font-family: 'Black Ops One', cursive;
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    letter-spacing: 6px;
+    color: var(--text);
+    margin-bottom: 10px;
+    animation: slideDown 1s 0.4s ease both;
+  }
+
+  .hero-location {
+    font-size: 1rem;
+    letter-spacing: 4px;
+    color: var(--neon-pink);
+    text-shadow: var(--neon-glow);
+    margin-bottom: 50px;
+    animation: slideDown 1s 0.6s ease both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: slideDown 1s 0.8s ease both;
+  }
+
+  .btn-primary {
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    padding: 16px 40px;
+    background: var(--neon-pink);
+    color: var(--darker);
+    border: none;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.3s;
+    box-shadow: var(--neon-glow);
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--white);
+    box-shadow: var(--neon-glow-strong);
+    transform: translateY(-3px);
+  }
+
+  .btn-outline {
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    padding: 14px 38px;
+    background: transparent;
+    color: var(--neon-pink);
+    border: 2px solid var(--neon-pink);
+    text-decoration: none;
+    text-transform: uppercase;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.3s;
+    box-shadow: var(--neon-glow);
+    display: inline-block;
+  }
+  .btn-outline:hover {
+    background: var(--neon-pink);
+    color: var(--darker);
+    transform: translateY(-3px);
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeIn 2s 2s both;
+  }
+  .scroll-indicator span {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--neon-pink);
+    text-transform: uppercase;
+  }
+  .scroll-arrow {
+    width: 20px; height: 20px;
+    border-right: 2px solid var(--neon-pink);
+    border-bottom: 2px solid var(--neon-pink);
+    transform: rotate(45deg);
+    animation: bounce 1.5s ease infinite;
+    box-shadow: 3px 3px 6px var(--neon-pink);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(6px); }
+  }
+
+  /* ======================== PAGE 2: ABOUT ======================== */
+  #about {
+    background: var(--dark);
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #about::before {
+    content: 'PUNK';
+    position: absolute;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 30vw;
+    color: rgba(255,0,128,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .section-label {
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.75rem;
+    letter-spacing: 8px;
+    color: var(--neon-pink);
+    text-shadow: var(--neon-glow);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 40px;
+    text-shadow: 3px 3px 0 var(--deep-pink);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+  }
+
+  .about-quote {
+    border-left: 4px solid var(--neon-pink);
+    box-shadow: -4px 0 20px var(--neon-pink);
+    padding: 20px 30px;
+    margin: 30px 0;
+    background: rgba(255,0,128,0.05);
+  }
+
+  .about-quote p {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.4rem;
+    color: var(--neon-pink);
+    text-shadow: var(--neon-glow);
+    line-height: 1.4;
+    margin: 0 !important;
+  }
+
+  /* Member cards */
+  .members-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .member-card {
+    background: linear-gradient(135deg, rgba(255,0,128,0.08), rgba(0,0,0,0.5));
+    border: 1px solid rgba(255,0,128,0.3);
+    padding: 24px;
+    position: relative;
+    transition: all 0.4s;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  .member-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,0,128,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  .member-card:hover { border-color: var(--neon-pink); box-shadow: 0 0 30px rgba(255,0,128,0.3); transform: translateY(-4px); }
+  .member-card:hover::before { opacity: 1; }
+
+  .member-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .member-name {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.1rem;
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+    margin-bottom: 4px;
+  }
+
+  .member-role {
+    font-size: 0.85rem;
+    color: var(--text);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ======================== PAGE 3: MUSIC ======================== */
+  #music {
+    background: var(--mid-dark);
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .music-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .music-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  .platform-card {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,0,128,0.2);
+    padding: 36px 30px;
+    text-align: center;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    display: block;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  }
+
+  .platform-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,0,128,0.1) 0%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+
+  .platform-card:hover { border-color: var(--neon-pink); box-shadow: 0 0 40px rgba(255,0,128,0.25), inset 0 0 40px rgba(255,0,128,0.05); transform: translateY(-6px); }
+  .platform-card:hover::before { transform: translateX(0); }
+
+  .platform-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .platform-name {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .platform-desc {
+    font-size: 0.9rem;
+    color: rgba(240,208,224,0.6);
+    letter-spacing: 1px;
+  }
+
+  .platform-arrow {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--neon-pink);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+  }
+  .platform-card:hover .platform-arrow { transform: translate(4px, -4px); }
+
+  /* Spotify embed area */
+  .spotify-section {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,0,128,0.3);
+    padding: 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .spotify-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-pink), transparent);
+    box-shadow: var(--neon-glow);
+  }
+
+  .spotify-embed-placeholder {
+    background: linear-gradient(135deg, rgba(255,0,128,0.1), rgba(0,0,0,0.8));
+    border: 1px dashed rgba(255,0,128,0.4);
+    padding: 50px;
+    border-radius: 4px;
+    margin-top: 20px;
+  }
+
+  .spotify-embed-placeholder p {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    color: rgba(255,0,128,0.6);
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 50px 0;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 3rem;
+    color: var(--neon-pink);
+    text-shadow: var(--neon-glow);
+    display: block;
+    animation: countPulse 2s ease infinite;
+  }
+
+  @keyframes countPulse {
+    0%, 100% { text-shadow: var(--neon-glow); }
+    50% { text-shadow: var(--neon-glow-strong); }
+  }
+
+  .stat-label {
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: var(--text);
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+
+  /* ======================== PAGE 4: SHOWS ======================== */
+  #shows {
+    background: var(--dark);
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Animated scanline accent */
+  .scanline-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--neon-pink), transparent);
+    box-shadow: var(--neon-glow);
+    animation: scanAcross 3s ease infinite;
+  }
+
+  @keyframes scanAcross {
+    0% { opacity: 0; transform: scaleX(0); transform-origin: left; }
+    50% { opacity: 1; transform: scaleX(1); }
+    51% { transform-origin: right; }
+    100% { opacity: 0; transform: scaleX(0); transform-origin: right; }
+  }
+
+  .shows-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .shows-header { text-align: center; margin-bottom: 60px; }
+
+  .show-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 28px 30px;
+    border: 1px solid rgba(255,0,128,0.15);
+    margin-bottom: 16px;
+    background: rgba(0,0,0,0.4);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .show-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--neon-pink);
+    box-shadow: var(--neon-glow);
+    transform: scaleY(0);
+    transition: transform 0.4s;
+  }
+
+  .show-item:hover { border-color: rgba(255,0,128,0.5); background: rgba(255,0,128,0.06); transform: translateX(6px); }
+  .show-item:hover::before { transform: scaleY(1); }
+
+  .show-date {
+    text-align: center;
+  }
+
+  .show-date .month {
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+    display: block;
+    text-transform: uppercase;
+  }
+
+  .show-date .day {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2.2rem;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .show-info .venue {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.1rem;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .show-info .location {
+    font-size: 0.85rem;
+    color: rgba(240,208,224,0.6);
+    letter-spacing: 2px;
+  }
+
+  .show-tag {
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    border: 1px solid var(--neon-pink);
+    color: var(--neon-pink);
+    text-transform: uppercase;
+    white-space: nowrap;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .no-shows {
+    text-align: center;
+    padding: 60px;
+    border: 1px dashed rgba(255,0,128,0.3);
+  }
+  .no-shows p {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.5rem;
+    color: rgba(255,0,128,0.5);
+    margin-bottom: 10px;
+  }
+  .no-shows span {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: rgba(240,208,224,0.4);
+    text-transform: uppercase;
+  }
+
+  /* ======================== PAGE 5: CONTACT ======================== */
+  #contact {
+    background: linear-gradient(180deg, var(--dark), var(--darker));
+    padding: 100px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 300px;
+    background: radial-gradient(ellipse at bottom center, rgba(255,0,128,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-header { text-align: center; margin-bottom: 70px; }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 32px;
+    border: 1px solid rgba(255,0,128,0.3);
+    background: rgba(0,0,0,0.5);
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+
+  .social-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--neon-pink);
+    transform: translateX(-100%) skewX(-10deg);
+    transition: transform 0.4s;
+  }
+
+  .social-link:hover { color: var(--darker); box-shadow: var(--neon-glow); }
+  .social-link:hover::before { transform: translateX(0) skewX(-10deg); }
+
+  .social-link span { position: relative; z-index: 1; }
+  .social-link .icon { font-size: 1.2rem; position: relative; z-index: 1; }
+
+  .contact-tagline {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid rgba(255,0,128,0.2);
+    border-bottom: 1px solid rgba(255,0,128,0.2);
+    margin-bottom: 40px;
+  }
+
+  .contact-tagline p {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--neon-pink);
+    text-shadow: var(--neon-glow);
+    line-height: 1.4;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(255,0,128,0.1);
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: rgba(240,208,224,0.3);
+    text-transform: uppercase;
+  }
+
+  footer span {
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+  }
+
+  /* ANIMATIONS */
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Lightning bolt decoration */
+  .bolt-divider {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--neon-pink);
+    text-shadow: var(--neon-glow);
+    margin: 20px 0;
+    animation: boltFlash 3s ease infinite;
+  }
+  @keyframes boltFlash {
+    0%, 90%, 100% { opacity: 1; }
+    92%, 96% { opacity: 0.2; }
+    94%, 98% { opacity: 1; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 0.7rem; letter-spacing: 1px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .members-grid { grid-template-columns: 1fr; }
+    .show-item { grid-template-columns: 60px 1fr; }
+    .show-tag { display: none; }
+    #about, #music, #shows, #contact { padding: 80px 20px; }
+    .stats-bar { gap: 30px; }
+  }
+
+  /* Page indicator dots */
+  .page-dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,0,128,0.3);
+    border: 1px solid rgba(255,0,128,0.5);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .dot.active {
+    background: var(--neon-pink);
+    box-shadow: var(--neon-glow);
+    transform: scale(1.4);
+  }
+
+  /* Horizontal neon line */
+  .neon-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-pink), transparent);
+    box-shadow: var(--neon-glow);
+    margin: 0 auto;
+    width: 60%;
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Page Dots -->
+<nav class="page-dots" aria-label="Page navigation">
+  <div class="dot active" onclick="scrollToSection('home')" title="Home"></div>
+  <div class="dot" onclick="scrollToSection('about')" title="About"></div>
+  <div class="dot" onclick="scrollToSection('music')" title="Music"></div>
+  <div class="dot" onclick="scrollToSection('shows')" title="Shows"></div>
+  <div class="dot" onclick="scrollToSection('contact')" title="Contact"></div>
+</nav>
+
+<!-- Navigation -->
+<nav>
+  <a href="#home" class="nav-logo">PINKY'S BRAINS</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">Band</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#shows">Shows</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ======================== PAGE 1: HERO ======================== -->
+<section id="home" class="page">
+  <div class="particles" id="particles"></div>
+  <div class="grid-floor"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">⚡ Part Punk · Part Metal · All Fun ⚡</p>
+    <h1 class="hero-title">PINKY'S<br>BRAINS</h1>
+    <p class="hero-sub">Punk Rock from</p>
+    <p class="hero-location">📍 Saint Albans, West Virginia</p>
+    <div class="hero-buttons">
+      <a href="#music" class="btn-primary">🎵 Hear Us</a>
+      <a href="#shows" class="btn-outline">🎸 Shows</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ======================== PAGE 2: ABOUT ======================== -->
+<section id="about" class="page">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-label reveal">Who We Are</p>
+      <h2 class="section-title reveal">The<br>Band</h2>
+      <div class="neon-line reveal" style="margin: 0 0 30px;"></div>
+      <p class="reveal">We're <strong>Pinky's Brains</strong> — a raw, loud, and unapologetically fun punk-metal band tearing it up from the heart of West Virginia. We don't play it safe. We play it loud.</p>
+      <p class="reveal"><strong>Part punk, part metal, all fun</strong> — that's our promise to every crowd we hit. From dive bars to festival stages, we bring the energy every single time.</p>
+      <div class="about-quote reveal">
+        <p>"Part punk, part metal — all fun. Rockin' out of Saint Albans, WV!"</p>
+      </div>
+      <p class="reveal">We're based out of the <strong>Charleston / Saint Albans, WV</strong> area and we're building something real. No labels. No compromises. Just four people making noise and loving every second.</p>
+    </div>
+
+    <div>
+      <p class="section-label reveal" style="margin-top: 80px;">The Lineup</p>
+      <div class="members-grid">
+        <div class="member-card reveal">
+          <div class="member-icon">🎤</div>
+          <div class="member-name">Justin</div>
+          <div class="member-role">Vocals / Rhythm Guitar</div>
+        </div>
+        <div class="member-card reveal" style="transition-delay: 0.1s;">
+          <div class="member-icon">🎸</div>
+          <div class="member-name">Zakk Brown</div>
+          <div class="member-role">Lead Guitar / Screams</div>
+        </div>
+        <div class="member-card reveal" style="transition-delay: 0.2s;">
+          <div class="member-icon">🎵</div>
+          <div class="member-name">Nick McGrew</div>
+          <div class="member-role">Bass / Backing Vocals</div>
+        </div>
+        <div class="member-card reveal" style="transition-delay: 0.3s;">
+          <div class="member-icon">🥁</div>
+          <div class="member-name">Allison Saunders</div>
+          <div class="member-role">Drums</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== PAGE 3: MUSIC ======================== -->
+<section id="music" class="page">
+  <div class="music-container">
+    <div class="music-header">
+      <p class="section-label reveal">Stream & Listen</p>
+      <h2 class="section-title reveal">Our<br>Music</h2>
+      <div class="neon-line reveal" style="margin-bottom: 16px;"></div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item reveal">
+        <span class="stat-number">13</span>
+        <span class="stat-label">Monthly Listeners</span>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.1s;">
+        <span class="stat-number">5</span>
+        <span class="stat-label">Platforms</span>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.2s;">
+        <span class="stat-number">WV</span>
+        <span class="stat-label">Represent</span>
+      </div>
+    </div>
+
+    <div class="platforms-grid reveal">
+      <a href="https://open.spotify.com/artist/2snSxgq8CHbJR6zGXCcaII" target="_blank" class="platform-card">
+        <span class="platform-icon">🎧</span>
+        <div class="platform-name">Spotify</div>
+        <div class="platform-desc">13 Monthly Listeners & Growing</div>
+        <span class="platform-arrow">↗</span>
+      </a>
+      <a href="http://pinkysbrains.bandcamp.com" target="_blank" class="platform-card">
+        <span class="platform-icon">🎼</span>
+        <div class="platform-name">Bandcamp</div>
+        <div class="platform-desc">Buy our music directly & support the band</div>
+        <span class="platform-arrow">↗</span>
+      </a>
+      <a href="https://youtube.com/@pinkysbrainswv" target="_blank" class="platform-card">
+        <span class="platform-icon">📺</span>
+        <div class="platform-name">YouTube</div>
+        <div class="platform-desc">Videos, live performances & more</div>
+        <span class="platform-arrow">↗</span>
+      </a>
+    </div>
+
+    <div class="spotify-section reveal">
+      <p class="section-label">Now Playing</p>
+      <iframe
+        src="https://open.spotify.com/embed/artist/2snSxgq8CHbJR6zGXCcaII?utm_source=generator&theme=0"
+        width="100%" height="152" frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        style="border-radius:4px; margin-top:20px;">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== PAGE 4: SHOWS ======================== -->
+<section id="shows" class="page">
+  <div class="scanline-accent"></div>
+  <div class="shows-container">
+    <div class="shows-header">
+      <p class="section-label reveal">Live & Loud</p>
+      <h2 class="section-title reveal">Upcoming<br>Shows</h2>
+      <div class="neon-line reveal"></div>
+    </div>
+
+    <div class="no-shows reveal">
+      <p>🎸 No Shows Listed Yet</p>
+      <span>Stay tuned — we're always plotting something.</span>
+      <br><br>
+      <a href="#contact" class="btn-outline" style="margin-top: 10px;">Book Us For A Show</a>
+    </div>
+
+    <div class="bolt-divider" style="margin-top: 50px;">⚡ ⚡ ⚡</div>
+
+    <div style="text-align: center; margin-top: 30px;" class="reveal">
+      <p class="section-label">Want us at your venue?</p>
+      <p style="font-size: 1rem; color: var(--text); letter-spacing: 2px; margin: 10px 0 24px;">We play bars, basements, backyards — you name it.</p>
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== PAGE 5: CONTACT ======================== -->
+<section id="contact" class="page">
+  <div class="contact-container">
+    <div class="contact-header">
+      <p class="section-label reveal">Connect With Us</p>
+      <h2 class="section-title reveal">Find<br>The Band</h2>
+      <div class="neon-line reveal"></div>
+    </div>
+
+    <div class="contact-tagline reveal">
+      <p>"Loud music, good vibes — come find us online and in the pit."</p>
+    </div>
+
+    <div class="social-links reveal">
+      <a href="http://instagram.com/pinkysbrainswv" target="_blank" class="social-link">
+        <span class="icon">📸</span>
+        <span>Instagram</span>
+      </a>
+      <a href="http://facebook.com/pinkysbrainswv" target="_blank" class="social-link">
+        <span class="icon">👥</span>
+        <span>Facebook</span>
+      </a>
+      <a href="https://youtube.com/@pinkysbrainswv" target="_blank" class="social-link">
+        <span class="icon">▶️</span>
+        <span>YouTube</span>
+      </a>
+      <a href="http://pinkysbrains.bandcamp.com" target="_blank" class="social-link">
+        <span class="icon">🎼</span>
+        <span>Bandcamp</span>
+      </a>
+      <a href="https://open.spotify.com/artist/2snSxgq8CHbJR6zGXCcaII" target="_blank" class="social-link">
+        <span class="icon">🎧</span>
+        <span>Spotify</span>
+      </a>
+    </div>
+
+    <div class="bolt-divider">⚡</div>
+
+  </div>
+
+  <footer>
+    <p>© 2025 <span>Pinky's Brains</span> · Saint Albans, WV · All Rights Reserved · Loud & Proud</p>
+  </footer>
+</section>
+
+<script>
+  // Custom Cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateCursor() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll('a, button, .member-card, .platform-card, .dot').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '24px';
+      cursor.style.height = '24px';
+      cursorRing.style.width = '60px';
+      cursorRing.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '16px';
+      cursor.style.height = '16px';
+      cursorRing.style.width = '40px';
+      cursorRing.style.height = '40px';
+    });
+  });
+
+  // Particles
+  const particlesContainer = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = p.style.height = (Math.random() * 4 + 2) + 'px';
+    particlesContainer.appendChild(p);
+  }
+
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Page Dots Active State
+  const sections = document.querySelectorAll('.page');
+  const dots = document.querySelectorAll('.page-dots .dot');
+
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(sections).indexOf(entry.target);
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[idx]) dots[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => sectionObserver.observe(s));
+
+  // Scroll to section
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Nav smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
